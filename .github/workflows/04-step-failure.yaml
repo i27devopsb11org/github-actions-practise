@@ -1,0 +1,19 @@
+name: Step Failure Demo Workflow
+on:
+  workflow_dispatch:
+jobs:
+    first-job:
+        runs-on: ubuntu-latest
+        steps:
+        - name: Step 1 - Say Hello
+          run: |
+            sleep 10
+            echo "************ Welcome to my step failure demo workflow************"
+        - name: Step 2 - what is the date today?
+          run: date
+        - name: Step 3 -  Failing intentionally
+          run: |
+            echo "************ This step will fail intentionally ************"
+            exit 1 
+        - name: Step 4 - what is the current working directory?
+          run: pwd
