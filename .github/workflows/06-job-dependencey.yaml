@@ -1,0 +1,28 @@
+name: Job Dependency Workflow
+on:
+  workflow_dispatch:
+jobs:
+  build-job:
+     runs-on: ubuntu-latest
+     steps:
+     - name: Build 
+       run: |
+            echo "************ Building Job ************"
+            sleep 10
+            echo "************ Build Job Completed ************"
+  test-job:
+    runs-on: ubuntu-latest
+    steps:
+    - name: Test 
+      run: |
+            echo "************ Testing Job ************"
+            sleep 10
+            echo "************ Test Job Completed ************"
+  deploy-job:
+    runs-on: ubuntu-latest
+    steps:
+    - name: Deploy 
+      run: |
+            echo "************ Deploying Job ************"
+            sleep 10
+            echo "************ Deploy Job Completed ************"
