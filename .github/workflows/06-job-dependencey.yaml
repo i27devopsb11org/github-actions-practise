@@ -11,6 +11,7 @@ jobs:
             sleep 10
             echo "************ Build Job Completed ************"
   test-job:
+    needs: build-job
     runs-on: ubuntu-latest
     steps:
     - name: Test 
@@ -19,6 +20,7 @@ jobs:
             sleep 10
             echo "************ Test Job Completed ************"
   deploy-job:
+    needs: test-job
     runs-on: ubuntu-latest
     steps:
     - name: Deploy 
