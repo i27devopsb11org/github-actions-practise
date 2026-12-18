@@ -1,0 +1,21 @@
+name: 05-Independent Job Failure Workflow
+on:   
+    workflow_dispatch:
+jobs:
+    first-job:
+      runs-on: ubuntu-latest
+      steps: 
+      - name: Failure replication Step
+        run: |
+          echo "************ This step will fail intentionally ************"
+          exit 1
+      - name: This step will be skipped due to the failure of the previous step
+        run: echo "This step will be skipped due to the failure of the previous step"
+    second-job:
+      runs-on: ubuntu-latest
+      steps:
+      - name:  This job will run independently of the first job's failure
+        run: echo "This job will run independently of the first job's failure"
+
+
+        
