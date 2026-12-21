@@ -1,0 +1,19 @@
+name: 03-Push-Branch-Filter
+on: 
+  push: 
+    branches: 
+    - main
+jobs:
+    push-branch-demo:
+        runs-on: ubuntu-latest
+        steps:
+          - name: Show what triggered this 
+            run: |
+                echo "================================="
+                echo "Triggered by : PUSH EVENT"
+                echo "================================="
+                echo "Event Triggered by : ${{ github.event_name }}"
+                echo "Repository: ${{ github.repository }}"
+                echo "Branch : ${{ github.ref_name }}"
+                echo "This workflow is triggered by : ${{ github.actor }}" 
+                echo "CommitSHA is : ${{ github.sha }}"
