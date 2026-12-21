@@ -1,0 +1,15 @@
+name: 02-Push-Event 
+on: 
+    push: 
+jobs:
+    push-demo:
+        runs-on: ubuntu-latest
+        steps:
+            - name: Print Event Details
+              run: |
+                echo "============== Workflow triggered by Push Event ==============="
+                echo "Event Triggered by : ${{ github.event_name }}"
+                echo "Repository: ${{ github.repository }}"
+                echo "Branch : ${{ github.ref_name }}"
+                echo "This workflow is triggered by : ${{ github.actor }}" 
+                echo "CommitSHA is : ${{ github.sha }}"
