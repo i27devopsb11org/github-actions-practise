@@ -1,0 +1,19 @@
+name: 01-workflow-dispatch-event 
+on: 
+    workflow_dispatch: 
+jobs:
+    manual-trigger-demo: # job name 
+      runs-on: ubuntu-latest 
+      steps:
+        - name: Print Message 
+          run: echo "This is the workflow triggered Manually from the github actions page"
+        - name: Print The Trigger Information
+          run: |
+            echo "The event name is : ${{ github.event_name }}"
+            echo "Brnach name is : ${{ github.ref_name }}" 
+            echo "This workflow is triggered by : ${{ github.actor }}" 
+
+# githu actions : contexts 
+
+
+
