@@ -1,0 +1,27 @@
+name: Ubuntu Runner Ex
+on: 
+    workflow_dispatch: 
+jobs:
+    ubuntu-demo: # job
+      # i need inform where this job should be executed 
+      runs-on: ubuntu-latest
+      steps:
+          - name: Print OS information
+            run: |
+                echo "================================"
+                echo "Runner Information"
+                echo "================================"
+                echo "My OS is          : ${{ runner.os}}"
+                echo "Runner is         : ${{ runner.name}}"
+                echo "Runner Arch is    : ${{runner.arch}}"
+          - name: Pre installed tools 
+            run: |
+                echo "================================"
+                echo "Pre Installed Tools Information"
+                echo "================================"
+                echo "Java Version          : $(java -version)"
+                echo "Docker Version        : $(docker --version)"
+                echo "Git Version           : $(git --version)"
+                echo "Maven Version         : $(mvn --version)"
+                echo "Node Version          : $(node --version)"
+                echo "Python Version        : $(python3 --version)"
